@@ -89,7 +89,7 @@ function buildHtml(name: string, email: string, message: string, projectType?: s
 }
 
 export const sendContactEmail = createServerFn({ method: 'POST' })
-  .inputValidator((data: unknown): ContactFormPayload => {
+  .validator((data: unknown): ContactFormPayload => {
     if (typeof data !== 'object' || data === null) {
       throw new Error('Invalid request');
     }

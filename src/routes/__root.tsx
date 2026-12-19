@@ -1,6 +1,6 @@
 import { HeadContent, Link, Outlet, Scripts, createRootRoute } from '@tanstack/react-router';
-import appCss from '../styles.css?url';
 import { ThemeProvider } from '@/lib/theme';
+import appCss from '../styles.css?url';
 
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
@@ -173,7 +173,8 @@ function NotFound() {
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang='en' className='overflow-x-hidden'>
+    // The inline theme script sets data-theme before hydration.
+    <html lang='en' className='overflow-x-hidden' suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>

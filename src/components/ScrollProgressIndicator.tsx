@@ -1,5 +1,6 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLenis } from 'lenis/react';
+import type React from 'react';
 
 const ScrollProgressIndicator = () => {
   const scrollBarRef = useRef<HTMLDivElement>(null);
