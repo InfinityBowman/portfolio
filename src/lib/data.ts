@@ -367,9 +367,23 @@ export const MY_PROJECTS: Array<Project> = [
     isVideo: false,
   },
   {
-    title: 'Prediction Market Desk',
+    title: 'Relucent Trading',
     description:
-      "An automated market-making desk trading live on Kalshi, Gemini, Novig and Polymarket US. Rust recorders journal every order book update from each venue, archived nightly as Parquet on R2. A Rust simulator replays those books with a queue-position fill model, and a strategy has to pass out of sample before it trades. Live engines run on AWS with hard loss limits and kill switches. A team of AI agents runs the desk nearly autonomously. I don't look at the code. Rust (40+ crates), TypeScript, SQLite, Docker.",
+      "Relucent Trading is my automated market-making desk, trading live on Kalshi, Gemini, Novig and Polymarket US. Rust recorders journal every order book update from each venue, archived nightly as Parquet on R2. A Rust simulator replays those books with a queue-position fill model, and a strategy has to pass out of sample before it trades. Live engines run on AWS with hard loss limits and kill switches. A team of AI agents runs the desk nearly autonomously. I don't look at the code. Rust (40+ crates), TypeScript, SQLite, Docker.",
+    media: '/projects/relucent-trading.png',
+    mediaWidth: 1200,
+    mediaHeight: 630,
+    link: 'https://relucenttrading.com',
+    isVideo: false,
+  },
+  {
+    title: 'Nonsense Audio',
+    description:
+      'Nonsense Audio is my audio plugin company. Its first plugin, Crusher, is a free distortion and compressor: I measured CamelCrusher black-box, rebuilt it from scratch, then made it crush in three bands. Every plugin runs on a framework-free, deterministic C++ DSP core behind a CLAP shell, ships as CLAP, VST3 and Audio Unit for macOS and Windows, and also compiles to WebAssembly so you can play it in the browser. C++, CLAP, JUCE, CMake, WebAssembly.',
+    media: '/projects/nonsense-audio-crusher.png',
+    mediaWidth: 1200,
+    mediaHeight: 630,
+    link: 'https://nonsense.audio/crusher',
     isVideo: false,
   },
   {
