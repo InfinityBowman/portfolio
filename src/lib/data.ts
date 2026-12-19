@@ -380,9 +380,9 @@ export const MY_PROJECTS: Array<Project> = [
     title: 'Nonsense Audio',
     description:
       'Nonsense Audio is my audio plugin company. Its first plugin, Crusher, is a free distortion and compressor: I measured CamelCrusher black-box, rebuilt it from scratch, then made it crush in three bands. Every plugin runs on a framework-free, deterministic C++ DSP core behind a CLAP shell, ships as CLAP, VST3 and Audio Unit for macOS and Windows, and also compiles to WebAssembly so you can play it in the browser. C++, CLAP, JUCE, CMake, WebAssembly.',
-    media: '/projects/nonsense-audio-crusher.webp',
-    mediaWidth: 1600,
-    mediaHeight: 1320,
+    media: '/projects/nonsense-audio-crusher.png',
+    mediaWidth: 1200,
+    mediaHeight: 630,
     link: 'https://nonsense.audio/crusher',
     isVideo: false,
   },
