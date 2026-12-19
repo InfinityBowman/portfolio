@@ -350,7 +350,7 @@ export const MY_PROJECTS: Array<Project> = [
   {
     title: 'CoRATES',
     description:
-      'CoRATES is a Collaborative Research Appraisal Tool for Evidence Synthesis. It is a real-time, collaborative web application for conducting systematic reviews and meta-analyses, enabling multiple researchers to concurrently appraise studies with conflict-free synchronization. It is a local-first PWA on Cloudflare Workers. Real-time collaboration runs on cf-sync, my sync engine on Durable Objects, with TanStack DB on the client and Yjs for collaborative text, plus D1, R2 and Queues for storage and background work. It features full authentication and billing flows (OAuth, magic links, optional 2FA, admin impersonation, Stripe), email through Cloudflare Email Sending with a Postmark fallback, and a custom MCP server for agent-driven development workflows.',
+      'CoRATES (Collaborative Research Appraisal Tool for Evidence Synthesis) is a web app for the quality and risk-of-bias appraisals in systematic reviews, supporting AMSTAR 2, RoB 2 and ROBINS-I. Reviewers annotate the study PDFs and appraise independently, then reconcile their answers together in real time, with scoring and figures generated automatically.',
     media: '/projects/corates.png',
     mediaWidth: 2360,
     mediaHeight: 1586,
