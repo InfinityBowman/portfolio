@@ -20,7 +20,7 @@ export default function Projects() {
 
       if (!slideUpEl?.length) return;
 
-      slideUpEl.forEach((el) => {
+      slideUpEl.forEach(el => {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: el,
@@ -84,7 +84,9 @@ export default function Projects() {
                 </Link>
               )}
             </div>
-            {project.isVideo ?
+            {!project.media ?
+              null
+            : project.isVideo ?
               <div className='flex flex-1 justify-center'>
                 <video
                   className='h-auto max-h-[400px] rounded-lg border border-white/30 bg-black/20 object-contain sm:max-w-sm md:max-w-lg'

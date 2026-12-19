@@ -1,21 +1,21 @@
 export const MY_STACK = {
   languages: [
     {
-      name: 'Javascript',
-      icon: '/logo/js.svg',
-    },
-    {
       name: 'Typescript',
       icon: '/logo/ts.svg',
+    },
+    {
+      name: 'Rust',
+      icon: '/logo/rust.svg',
     },
     {
       name: 'Python',
       icon: '/logo/python.svg',
     },
-    // {
-    //   name: "Rust",
-    //   icon: "/logo/rust.svg",
-    // },
+    {
+      name: 'Javascript',
+      icon: '/logo/js.svg',
+    },
     {
       name: 'C#',
       icon: '/logo/csharp.svg',
@@ -137,6 +137,10 @@ export const MY_STACK = {
       icon: '/logo/aws.svg',
     },
     {
+      name: 'Azure',
+      icon: '/logo/azure.svg',
+    },
+    {
       name: 'Cloudflare',
       icon: '/logo/cloudflare.svg',
     },
@@ -157,6 +161,10 @@ export const MY_STACK = {
     {
       name: 'PostgreSQL',
       icon: '/logo/postgreSQL.png',
+    },
+    {
+      name: 'ClickHouse',
+      icon: '/logo/clickhouse.svg',
     },
     {
       name: 'SQLite',
@@ -219,10 +227,53 @@ export interface ExperienceItem {
 export const MY_EXPERIENCE: Array<ExperienceItem> = [
   {
     company: 'Noise',
-    title: 'Software Engineer 2',
+    title: 'Software Engineer 3',
     duration: 'July 2026 - Present',
     description:
-      'Noise is a UGC platform that connects brands with thousands of creators to produce social content at scale across TikTok, YouTube, and Instagram, with view verification and pay-per-performance pricing.',
+      'Noise is a UGC platform that connects brands with thousands of creators to produce social content at scale across TikTok, YouTube, Instagram, and more. I work full-stack and on infrastructure across the brand dashboard, the creator mobile app, internal tools and the cloud platform.',
+    highlights: [
+      'Built Nigiri from scratch, a real-time multiplayer design canvas (a better Figma) where designers and their AI agents edit code-based designs together, on Cloudflare Workers, Durable Objects, R2 and Containers, tested with a deterministic fault-injection simulator; it also hosts Bento, an internal platform where non-engineers build and share AI-made dashboards',
+      'Built a cross-platform Rust/wgpu video engine that renders identically on GPU-less servers, in the browser (WebAssembly) and on iOS and Android, replacing ffmpeg for ad rendering and powering in-app video recording',
+      'Designed Roger, a Postgres-backed job engine (SKIP LOCKED claims, retries, deduplication, leaderless cron) that replaced several ad-hoc schedulers and now runs every scheduled job and push notification',
+      "Led the paid-ads platform that turns creator posts into Meta, TikTok and AppLovin ads: rebuilt the ad builder as a full-screen editor, launched campaigns directly through each network's API, and put every network behind one typed provider interface so the compiler flags each place a new one must be handled",
+      'Moved heavy analytics off the main Postgres database to ClickHouse after a production outage, and rebuilt creator stats to pull from ClickHouse once and compute on the phone',
+      'Brought production under Terraform on Azure with zero-downtime slot-swap deploys and centralized secrets, moved media storage behind a Cloudflare edge, and led the Next.js 16, React 19 and ESM upgrades across the monorepo',
+    ],
+    tech: [
+      'TypeScript',
+      'React',
+      'Next.js',
+      'React Native',
+      'Rust',
+      'wgpu',
+      'PostgreSQL',
+      'ClickHouse',
+      'Cloudflare Workers',
+      'Azure',
+      'Terraform',
+    ],
+  },
+  {
+    company: 'Syntch LLC',
+    title: 'Founding Engineer',
+    duration: 'August 2025 - Present',
+    description:
+      'Syntch is the company behind CoRATES, a real-time collaborative research appraisal tool for evidence synthesis.',
+    highlights: [
+      'Rebuilt real-time collaboration on cf-sync, a server-authoritative sync engine I designed and open-sourced: optimistic mutations, offline replay that survives reloads, and Yjs for collaborative text, all in one Durable Object per workspace',
+      'Built production infrastructure end-to-end: sub-second edge-cached pages, Stripe billing, MFA, queue-backed email, WAF, and rate limiting',
+    ],
+    tech: [
+      'TypeScript',
+      'TanStack Start',
+      'TanStack DB',
+      'Cloudflare Workers',
+      'Durable Objects',
+      'Yjs',
+      'D1',
+      'R2',
+      'Stripe',
+    ],
   },
   {
     company: 'Applied Research Associates',
@@ -247,27 +298,6 @@ export const MY_EXPERIENCE: Array<ExperienceItem> = [
       'TypeScript',
       'D3.js',
       'Python',
-    ],
-  },
-  {
-    company: 'Syntch LLC',
-    title: 'Founding Engineer',
-    duration: 'August 2025 - Present',
-    description:
-      'Syntch is the company behind CoRATES, a real-time collaborative research appraisal tool for evidence synthesis.',
-    highlights: [
-      'Architected a real-time collaboration engine using CRDTs over WebSockets with Durable Objects for concurrent editing with automatic conflict resolution',
-      'Built production infrastructure end-to-end: sub-second edge-cached pages, Stripe billing, MFA, queue-backed email, WAF, and rate limiting',
-    ],
-    tech: [
-      'TypeScript',
-      'TanStack Start',
-      'Cloudflare Workers',
-      'Durable Objects',
-      'Yjs',
-      'D1',
-      'R2',
-      'Stripe',
     ],
   },
   {
@@ -306,9 +336,9 @@ export const MY_EDUCATION: Array<EducationItem> = [
 interface Project {
   title: string;
   description: string;
-  media: string;
-  mediaWidth: number;
-  mediaHeight: number;
+  media?: string;
+  mediaWidth?: number;
+  mediaHeight?: number;
   refUrl?: string;
   source?: string;
   isVideo: boolean;
@@ -320,13 +350,27 @@ export const MY_PROJECTS: Array<Project> = [
   {
     title: 'CoRATES',
     description:
-      'CoRATES is a Collaborative Research Appraisal Tool for Evidence Synthesis. It is a real-time, collaborative web application for conducting systematic reviews and meta-analyses, enabling multiple researchers to concurrently appraise studies with conflict-free synchronization. The platform is designed as a local-first PWA on Cloudflare Workers, using Durable Objects and Yjs (CRDTs) for real-time collaboration, with D1 and R2 for persistent storage. It features full authentication and billing flows (OAuth, magic links, optional 2FA, admin impersonation, Stripe), as well as a custom MCP server to improve agent-driven development workflows.',
+      'CoRATES is a Collaborative Research Appraisal Tool for Evidence Synthesis. It is a real-time, collaborative web application for conducting systematic reviews and meta-analyses, enabling multiple researchers to concurrently appraise studies with conflict-free synchronization. It is a local-first PWA on Cloudflare Workers. Real-time collaboration runs on cf-sync, my sync engine on Durable Objects, with TanStack DB on the client and Yjs for collaborative text, plus D1, R2 and Queues for storage and background work. It features full authentication and billing flows (OAuth, magic links, optional 2FA, admin impersonation, Stripe), email through Cloudflare Email Sending with a Postmark fallback, and a custom MCP server for agent-driven development workflows.',
     media: '/projects/corates.png',
     mediaWidth: 2360,
     mediaHeight: 1586,
     link: 'https://corates.org',
     isVideo: false,
     readMore: '/blog/corates',
+  },
+  {
+    title: 'cf-sync',
+    description:
+      'A sync engine inspired by Linear and Figma, built on Cloudflare Durable Objects with TanStack DB on the client, published on npm. Each workspace is one Durable Object with its own SQLite. Clients apply mutations optimistically and the server re-runs them with full authority, so apps never write rollback or merge code. Offline edits persist in IndexedDB and replay exactly once. Includes typed presence, Yjs fields for collaborative text, versioned schema migrations checked in CI, and a multi-client convergence test suite in workerd. CoRATES runs on it in production.',
+    refUrl: 'https://github.com/InfinityBowman/cf-sync',
+    source: 'Github',
+    isVideo: false,
+  },
+  {
+    title: 'Prediction Market Desk',
+    description:
+      "An automated market-making desk trading live on Kalshi, Gemini, Novig and Polymarket US. Rust recorders journal every order book update from each venue, archived nightly as Parquet on R2. A Rust simulator replays those books with a queue-position fill model, and a strategy has to pass out of sample before it trades. Live engines run on AWS with hard loss limits and kill switches. A team of AI agents runs the desk nearly autonomously. I don't look at the code. Rust (40+ crates), TypeScript, SQLite, Docker.",
+    isVideo: false,
   },
   {
     title: 'PaleoWaifu',
@@ -337,17 +381,6 @@ export const MY_PROJECTS: Array<Project> = [
     mediaHeight: 720,
     link: 'https://paleo-waifu.jacobmaynard.dev',
     refUrl: 'https://github.com/InfinityBowman/paleo-waifu',
-    source: 'Github',
-    isVideo: false,
-  },
-  {
-    title: 'HomeLab PaaS',
-    description:
-      'A mini Platform-as-a-Service built in Rust, running on a home server (Ubuntu Server 24.04). Features a full CI/CD pipeline via GitHub Actions with a self-hosted runner, automatic Docker container deployment, Cloudflare Tunnel networking with wildcard DNS, and Traefik reverse proxy with Docker label auto-discovery. The Rust workspace includes 7 crates covering a REST API (Axum), SQLite persistence (sqlx), Docker management (bollard), and Cloudflare integration. Also hosts services like Plausible analytics, n8n workflow automation, and Dozzle log viewer.',
-    media: '/projects/homelab.png',
-    mediaWidth: 2960,
-    mediaHeight: 1850,
-    refUrl: 'https://github.com/InfinityBowman/home-lab',
     source: 'Github',
     isVideo: false,
   },
@@ -394,7 +427,7 @@ export const MY_PROJECTS: Array<Project> = [
     media: '/projects/new-portfolio.png',
     mediaWidth: 2538,
     mediaHeight: 1746,
-    refUrl: 'https://github.com/InfinityBowman/new-portfolio',
+    refUrl: 'https://github.com/InfinityBowman/portfolio',
     source: 'Github',
     isVideo: false,
   },
@@ -403,5 +436,5 @@ export const MY_PROJECTS: Array<Project> = [
 export const ABOUT = {
   title: "Hi, I'm Jacob",
   description:
-    "A software engineer based in Saint Louis. I'm obsessed with performance and diving into new, challenging problems, whether it's interactive data visualization, designing algorithms, training models, or pushing the limits of hardware. I want to get to a point where I can contribute things that haven't been done before. I write in C++, Python, and TypeScript, and I'm pursuing an MS in AI at Saint Louis University, and maybe a PhD to follow.",
+    "A software engineer based in Saint Louis. I'm obsessed with performance and diving into new, challenging problems, whether it's interactive data visualization, designing algorithms, training models, or pushing the limits of hardware.",
 };

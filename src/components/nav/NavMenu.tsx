@@ -39,8 +39,9 @@ export default function NavMenu({ isOpen, onClose }: NavMenuProps) {
     { href: '/#contact', label: 'Contact', id: 'contact' },
   ];
 
-  const pageLinks = [
-    { to: '/digest', label: 'Digest', id: 'digest' },
+  // Foxfire digest is hidden; its pages stay up at /digest.
+  const pageLinks: Array<{ to: string; label: string; id: string }> = [
+    // { to: '/digest', label: 'Digest', id: 'digest' },
   ];
 
   // Update active section when route changes

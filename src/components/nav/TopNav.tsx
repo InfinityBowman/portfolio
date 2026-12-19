@@ -7,7 +7,8 @@ import ThemeToggle from '@/components/ThemeToggle';
 
 const navLinks = [
   { to: '/' as const, label: 'Portfolio' },
-  { to: '/digest' as const, label: 'Digest' },
+  // Foxfire digest is hidden; its pages stay up at /digest.
+  // { to: '/digest' as const, label: 'Digest' },
 ];
 
 export default function TopNav() {
