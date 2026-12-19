@@ -411,17 +411,6 @@ export const MY_PROJECTS: Array<Project> = [
     isVideo: false,
   },
   {
-    title: 'NetRadar',
-    description:
-      "A macOS desktop app that visualizes all network signals around your Mac in real time: Wi-Fi access points, LAN devices, Bluetooth devices, Bonjour/mDNS services, and active connections. Uses tshark (Wireshark CLI) for deep packet inspection, streaming live protocol dissection to color-coded arc visualizations around each node. Leverages Wireshark's OUI database for MAC vendor identification and TTL-based OS fingerprinting. Features an interactive D3.js force-directed graph with force and radial layout modes, real-time scanning, and signal-type filtering. Built with Electron, React 19, D3.js, TypeScript, Vite, and Tailwind CSS v4.",
-    media: '/projects/netradar.png',
-    mediaWidth: 2384,
-    mediaHeight: 1590,
-    refUrl: 'https://github.com/InfinityBowman/NetRadar',
-    source: 'Github',
-    isVideo: false,
-  },
-  {
     title: "Where's Religion?",
     description:
       'A digital humanities platform for ethnographers and cultural studies researchers, built in partnership with the Saint Louis University Center of Lived Religion. As tech lead, I guided a team of three undergraduate capstone students through a full-stack rebuild of both the web and React Native mobile apps. The Next.js web app on Netlify moved to TanStack Start on Cloudflare Workers, the mobile app was upgraded from Expo 53 to Expo Router 54, and both were put behind a new Hono API on AWS with Postgres and Drizzle. Firebase auth was swapped for Better Auth across both platforms, and the backend runs on blue/green Docker deployments behind Nginx and a Cloudflare proxy. RERUM, which had been the primary backend, was pulled out and is now used purely as an external publish layer to expose data explicitly marked as publicly queryable. First Contentful Paint dropped from over 10 seconds to under 1.',
